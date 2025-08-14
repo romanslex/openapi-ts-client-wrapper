@@ -1,0 +1,339 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CRM API",
+    "description": "API для управления клиентами в CRM системе.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api",
+      "description": "Локальный сервер разработки"
+    }
+  ],
+  "paths": {
+    "/api/users": {
+      "parameters": [
+        {
+          "name": "commonQuery",
+          "in": "query",
+          "required": false,
+          "schema": { "type": "string" }
+        },
+        {
+          "name": "X-Common-Header",
+          "in": "header",
+          "required": true,
+          "schema": { "type": "string" }
+        },
+        {
+          "name": "commonCookieParam",
+          "in": "cookie",
+          "required": false,
+          "schema": { "type": "string" }
+        }
+      ],
+      "get": {
+        "tags": ["users"],
+        "parameters": [
+          {
+            "name": "queryParam",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Обязательный query параметр"
+          },
+          {
+            "name": "get-cookie",
+            "in": "cookie",
+            "required": false,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Список клиентов. Только базовая информация",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/UserDto" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["users"],
+        "summary": "Создать нового пользователя",
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Обязательный header параметр"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserCreateDto" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Пользователь создан",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserDto" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "string", "format": "uuid" }
+        }
+      ],
+      "put": {
+        "tags": ["users"],
+        "summary": "Обновить пользователя полностью",
+        "parameters": [
+          {
+            "name": "X-Optional-Header",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Необязательный header параметр"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserUpdateDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Пользователь обновлен",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserDto" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["users"],
+        "summary": "Частично обновить пользователя",
+        "parameters": [
+          {
+            "name": "optionalQuery",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Необязательный query параметр"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserPatchDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Пользователь частично обновлен",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserDto" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["users"],
+        "summary": "Удалить пользователя",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "cookie",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Обязательный cookie параметр"
+          },
+          {
+            "name": "optional_cookie",
+            "in": "cookie",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Необязательный cookie параметр"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Пользователь удален"
+          }
+        }
+      }
+    },
+    "/api/complex": {
+      "post": {
+        "tags": ["complex"],
+        "summary": "Ручка со всеми типами параметров",
+        "parameters": [
+          {
+            "name": "requiredQuery",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Обязательный query параметр"
+          },
+          {
+            "name": "optionalQuery",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Необязательный query параметр"
+          },
+          {
+            "name": "X-Required-Header",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Обязательный header параметр"
+          },
+          {
+            "name": "X-Optional-Header",
+            "in": "header",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Необязательный header параметр"
+          },
+          {
+            "name": "required_cookie",
+            "in": "cookie",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Обязательный cookie параметр"
+          },
+          {
+            "name": "optional_cookie",
+            "in": "cookie",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Необязательный cookie параметр"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ComplexDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "result": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/no-params": {
+      "get": {
+        "tags": ["misc"],
+        "summary": "Ручка без параметров",
+        "responses": {
+          "200": {
+            "description": "Успешный ответ без параметров",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Уникальный идентификатор клиента"
+          },
+          "name": { "type": "string", "description": "Имя клиента" },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email клиента"
+          }
+        },
+        "required": ["id", "name", "email"]
+      },
+      "UserCreateDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" }
+        },
+        "required": ["name", "email"]
+      },
+      "UserUpdateDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" }
+        }
+      },
+      "UserPatchDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" }
+        }
+      },
+      "ComplexDto": {
+        "type": "object",
+        "properties": {
+          "payloadField": { "type": "string" }
+        },
+        "required": ["payloadField"]
+      }
+    }
+  }
+}

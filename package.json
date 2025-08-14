@@ -1,0 +1,16 @@
+{
+  "name": "openapi-ts-client-wrapper",
+  "description": "Lightweight client wrapper",
+  "scripts": {
+    "api": "openapi-typescript ./src/schema.json --output ./src/schema.gen.d.ts"
+  },
+  "keywords": [
+    "openapi-typescript",
+    "axios"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "openapi-typescript": "^7.9.1",
+    "prettier": "^3.6.2"
+  }
+}
